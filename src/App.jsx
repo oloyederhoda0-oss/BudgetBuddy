@@ -267,11 +267,11 @@ export default function App() {
     Hustle: { background: "linear-gradient(45deg, #8b5cf6, #7c3aed)", color: "#fff" },
   };
 
-  // Fixed: UI styles with safe theme access
+  // Fixed: UI styles with safe theme access - MOBILE RESPONSIVE
   const styles = {
     page: {
       minHeight: "100vh",
-      padding: 28,
+      padding: "16px 12px",
       background: currentTheme.bg,
       color: currentTheme.text,
       fontFamily: "'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif",
@@ -280,75 +280,96 @@ export default function App() {
       boxSizing: "border-box",
       position: "relative",
       overflow: "hidden",
+      margin: 0,
     },
     container: {
       width: "100%",
       maxWidth: 1200,
       display: "flex",
       flexDirection: "column",
-      gap: 20,
+      gap: 16,
       position: "relative",
       zIndex: 2,
     },
     header: { 
       display: "flex", 
+      flexDirection: "column",
+      gap: 12,
+      padding: "12px 0",
+    },
+    headerTop: {
+      display: "flex", 
       justifyContent: "space-between", 
+      alignItems: "flex-start",
+      gap: 12,
+      flexWrap: "wrap",
+    },
+    headerActions: {
+      display: "flex", 
+      gap: 8, 
       alignItems: "center",
-      padding: "20px 0",
+      flexWrap: "wrap",
     },
     title: { 
-      fontSize: 32, 
+      fontSize: "clamp(24px, 5vw, 32px)", 
       fontWeight: 800,
       background: `linear-gradient(45deg, ${currentTheme.accent}, ${currentTheme.accent2})`,
       WebkitBackgroundClip: "text",
       WebkitTextFillColor: "transparent",
       backgroundClip: "text",
       letterSpacing: "-0.02em",
+      lineHeight: 1.2,
     },
     subtitle: { 
       color: `${currentTheme.text}aa`, 
-      fontSize: 14,
+      fontSize: "clamp(12px, 3vw, 14px)",
       marginTop: 4,
       fontWeight: 500,
     },
     card: {
       background: currentTheme.card,
-      padding: 24,
-      borderRadius: 20,
+      padding: "clamp(16px, 4vw, 24px)",
+      borderRadius: 16,
       boxShadow: currentTheme.shadow,
       border: `1px solid ${currentTheme.border}`,
       backdropFilter: "blur(10px)",
       transition: "all 0.3s ease",
+      width: "100%",
+      boxSizing: "border-box",
     },
     input: { 
-      padding: "12px 16px", 
+      padding: "12px 14px", 
       borderRadius: 12, 
       border: `1px solid ${currentTheme.border}`,
       background: "rgba(255,255,255,0.05)",
       color: currentTheme.text,
       fontSize: 14,
       transition: "all 0.2s ease",
+      width: "100%",
+      boxSizing: "border-box",
     },
     btn: { 
       background: `linear-gradient(45deg, ${currentTheme.accent}, ${currentTheme.accent2})`, 
       color: "#000", 
-      padding: "12px 24px", 
+      padding: "12px 20px", 
       borderRadius: 12, 
       border: "none", 
       cursor: "pointer", 
       fontWeight: 700,
       fontSize: 14,
       transition: "all 0.3s ease",
+      whiteSpace: "nowrap",
     },
     ghost: { 
       background: "transparent", 
       border: `1px solid ${currentTheme.border}`, 
-      padding: "10px 20px", 
+      padding: "10px 16px", 
       borderRadius: 12, 
       cursor: "pointer",
       color: currentTheme.text,
       fontSize: 14,
       transition: "all 0.3s ease",
+      whiteSpace: "nowrap",
     },
     list: { 
       display: "flex", 
@@ -362,40 +383,44 @@ export default function App() {
       display: "flex", 
       justifyContent: "space-between", 
       alignItems: "center", 
-      padding: 16, 
+      padding: 12, 
       borderRadius: 12, 
       background: "rgba(255,255,255,0.02)",
       border: `1px solid ${currentTheme.border}20`,
       transition: "all 0.2s ease",
+      flexWrap: "wrap",
+      gap: 8,
     },
     modalBg: { 
       position: "fixed", 
       inset: 0, 
-      background: "rgba(2,6,23,0.85)", 
+      background: "rgba(2,6,23,0.95)", 
       display: "flex", 
       justifyContent: "center", 
       alignItems: "center", 
       zIndex: 9999,
       backdropFilter: "blur(8px)",
-      padding: 20,
+      padding: "12px",
+      boxSizing: "border-box",
     },
     modalCard: { 
       width: "100%",
-      maxWidth: 800,
+      maxWidth: "600px",
       maxHeight: "90vh",
-      borderRadius: 24, 
-      padding: 32, 
+      borderRadius: 20, 
+      padding: "clamp(20px, 4vw, 28px)", 
       background: currentTheme.card,
       border: `1px solid ${currentTheme.border}`,
       backdropFilter: "blur(20px)",
       overflow: "auto",
+      boxSizing: "border-box",
     },
     allocationCard: {
-      minWidth: 160,
-      flex: "1 0 160px",
+      minWidth: "140px",
+      flex: "1 1 140px",
       background: "rgba(255,255,255,0.02)",
-      padding: 20,
-      borderRadius: 16,
+      padding: "16px",
+      borderRadius: 12,
       border: `1px solid ${currentTheme.border}30`,
       transition: "all 0.3s ease",
       textAlign: "center",
@@ -408,7 +433,37 @@ export default function App() {
       textTransform: "uppercase",
       letterSpacing: "0.05em",
     },
+    expenseForm: {
+      display: "flex",
+      flexDirection: "column",
+      gap: 12,
+      width: "100%",
+    },
+    expenseFormRow: {
+      display: "flex",
+      gap: 12,
+      alignItems: "center",
+      flexWrap: "wrap",
+      width: "100%",
+    },
+    expenseInput: {
+      flex: "1 1 120px",
+      minWidth: "120px",
+    },
+    gridContainer: {
+      display: "grid",
+      gridTemplateColumns: "1fr",
+      gap: 16,
+    },
+    allocationGrid: {
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(150px, 1fr))",
+      gap: 12,
+    }
   };
+
+  // Check if mobile
+  const isMobile = typeof window !== 'undefined' && window.innerWidth < 768;
 
   // small helper showing currency label
   const curLabel = (code) => (currencies[code] ? currencies[code].label : "");
@@ -416,9 +471,20 @@ export default function App() {
   // --- Render ---
   return (
     <div style={styles.page}>
+      {/* Fixed background to cover entire screen */}
+      <div style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        right: 0,
+        bottom: 0,
+        background: currentTheme.bg,
+        zIndex: 0,
+      }} />
+      
       {/* Animated background elements */}
       <div style={{
-        position: "absolute",
+        position: "fixed",
         top: 0,
         left: 0,
         right: 0,
@@ -431,26 +497,27 @@ export default function App() {
       <div style={styles.container}>
         {/* header */}
         <div style={styles.header}>
-          <div>
-            <div style={styles.title}>💸BudgetBuddy</div>
-            <div style={styles.subtitle}>AI-Powered Personal Budgeting • SDG 12 Responsible Consumption</div>
-          </div>
-
-          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
-            <button style={styles.ghost} onClick={cycleTheme}>🎨 {theme.charAt(0).toUpperCase() + theme.slice(1)}</button>
-            <button style={styles.ghost} onClick={exportJSON}>📥 Export Data</button>
-            <button style={styles.ghost} onClick={clearAll}>🔄 Reset</button>
-            {settings && (
-              <button style={styles.btn} onClick={() => setShowModal(true)}>✏️ Regenerate</button>
-            )}
+          <div style={styles.headerTop}>
+            <div style={{flex: 1}}>
+              <div style={styles.title}>BudgetBuddy</div>
+              <div style={styles.subtitle}>AI-Powered Personal Budgeting • SDG 12 Responsible Consumption</div>
+            </div>
+            <div style={styles.headerActions}>
+              <button style={styles.ghost} onClick={cycleTheme}>🎨</button>
+              <button style={styles.ghost} onClick={exportJSON}>📥</button>
+              <button style={styles.ghost} onClick={clearAll}>🔄</button>
+              {settings && (
+                <button style={styles.btn} onClick={() => setShowModal(true)}>✏️</button>
+              )}
+            </div>
           </div>
         </div>
 
         {/* If no settings generated yet, prompt to open modal */}
         {!settings && (
-          <div style={{ ...styles.card, textAlign: "center", padding: 60 }}>
-            <div style={{ fontSize: 28, fontWeight: 800, marginBottom: 16 }}>Create Your Smart Budget</div>
-            <div style={{ color: `${currentTheme.text}aa`, marginBottom: 24, fontSize: 16 }}>
+          <div style={{ ...styles.card, textAlign: "center", padding: "40px 20px" }}>
+            <div style={{ fontSize: "clamp(20px, 5vw, 28px)", fontWeight: 800, marginBottom: 16 }}>Create Your Smart Budget</div>
+            <div style={{ color: `${currentTheme.text}aa`, marginBottom: 24, fontSize: "clamp(14px, 3vw, 16px)" }}>
               Answer 6 quick questions and let AI generate the perfect budget for your personality
             </div>
             <button style={styles.btn} onClick={() => setShowModal(true)}>Start Budget Quiz 🚀</button>
@@ -461,9 +528,9 @@ export default function App() {
         {settings && (
           <>
             <div style={{ ...styles.card }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
+              <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "center", gap: 12 }}>
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: 20, display: "flex", alignItems: "center", gap: 12 }}>
+                  <div style={{ fontWeight: 700, fontSize: "clamp(16px, 4vw, 20px)", display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
                     {currencies[settings.currency].name} • {settings.duration} Budget
                     <span style={{ ...styles.personalityBadge, ...personalityStyles[settings.personality] }}>
                       {settings.personality}
@@ -479,8 +546,8 @@ export default function App() {
                   </div>
                 </div>
 
-                <div style={{ textAlign: "right" }}>
-                  <div style={{ color: currentTheme.accent3, fontWeight: 800, fontSize: 28 }}>
+                <div style={{ textAlign: isMobile ? "left" : "right" }}>
+                  <div style={{ color: currentTheme.accent3, fontWeight: 800, fontSize: "clamp(20px, 5vw, 28px)" }}>
                     {curLabel(settings.currency)}{settings.income.toLocaleString()}
                   </div>
                   <div style={{ color: `${currentTheme.text}aa`, fontSize: 14 }}>Total income</div>
@@ -490,11 +557,11 @@ export default function App() {
 
             {/* allocations row */}
             <div style={{ ...styles.card }}>
-              <div style={{ display: "flex", gap: 16, justifyContent: "space-between", flexWrap: "wrap" }}>
+              <div style={styles.allocationGrid}>
                 {Object.entries(settings.generated.amounts).map(([k, v]) => (
                   <div key={k} style={styles.allocationCard}>
                     <div style={{ fontSize: 14, color: `${currentTheme.text}aa`, marginBottom: 8 }}>{k}</div>
-                    <div style={{ fontWeight: 800, fontSize: 20, marginBottom: 4 }}>{curLabel(settings.currency)}{v.toLocaleString()}</div>
+                    <div style={{ fontWeight: 800, fontSize: "clamp(16px, 4vw, 20px)", marginBottom: 4 }}>{curLabel(settings.currency)}{v.toLocaleString()}</div>
                     <div style={{ color: currentTheme.accent3, fontWeight: 700 }}>{settings.generated.percents[k]}%</div>
                   </div>
                 ))}
@@ -506,24 +573,26 @@ export default function App() {
         {/* Add expense form (only when settings exist) */}
         {settings && (
           <div style={{ ...styles.card }}>
-            <div style={{ display: "flex", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
-              <input
-                style={{ ...styles.input, width: 160 }}
-                type="number"
-                placeholder={`Amount (${curLabel(settings.currency)})`}
-                value={addAmount}
-                onChange={(e) => setAddAmount(e.target.value)}
-              />
-              <select style={{ ...styles.input, width: 180 }} value={addCategory} onChange={(e) => setAddCategory(e.target.value)}>
-                {Object.keys(settings.generated.amounts).map((c) => <option key={c}>{c}</option>)}
-                <option>Others</option>
-              </select>
-              <input 
-                style={{ ...styles.input, flex: 1 }} 
-                placeholder="What was this for? (optional)" 
-                value={addNote} 
-                onChange={(e) => setAddNote(e.target.value)} 
-              />
+            <div style={styles.expenseForm}>
+              <div style={styles.expenseFormRow}>
+                <input
+                  style={{ ...styles.input, ...styles.expenseInput }}
+                  type="number"
+                  placeholder={`Amount (${curLabel(settings.currency)})`}
+                  value={addAmount}
+                  onChange={(e) => setAddAmount(e.target.value)}
+                />
+                <select style={{ ...styles.input, ...styles.expenseInput }} value={addCategory} onChange={(e) => setAddCategory(e.target.value)}>
+                  {Object.keys(settings.generated.amounts).map((c) => <option key={c}>{c}</option>)}
+                  <option>Others</option>
+                </select>
+                <input 
+                  style={{ ...styles.input, flex: "2 1 200px" }} 
+                  placeholder="What was this for? (optional)" 
+                  value={addNote} 
+                  onChange={(e) => setAddNote(e.target.value)} 
+                />
+              </div>
               <button style={styles.btn} onClick={handleAddExpense}>+ Add Expense</button>
             </div>
           </div>
@@ -531,9 +600,9 @@ export default function App() {
 
         {/* list + chart */}
         {settings && (
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 480px", gap: 20 }}>
+          <div style={styles.gridContainer}>
             <div style={{ ...styles.card }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+              <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "center", gap: 8, marginBottom: 16 }}>
                 <div style={{ fontWeight: 700, fontSize: 18 }}>Recent Expenses</div>
                 <div style={{ color: `${currentTheme.text}aa` }}>
                   Total spent: <strong style={{ color: currentTheme.accent3 }}>{curLabel(settings.currency)}{totalSpent.toLocaleString()}</strong>
@@ -547,7 +616,7 @@ export default function App() {
                 )}
                 {expenses.map((e) => (
                   <div key={e.id} style={styles.rowItem}>
-                    <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                    <div style={{ display: "flex", gap: 12, alignItems: "center", flex: 1 }}>
                       <div style={{ 
                         background: `linear-gradient(45deg, ${currentTheme.accent}, ${currentTheme.accent2})`, 
                         color: "#000",
@@ -555,15 +624,17 @@ export default function App() {
                         borderRadius: 10,
                         fontWeight: 800,
                         fontSize: 14,
+                        minWidth: "80px",
+                        textAlign: "center"
                       }}>
                         {curLabel(settings.currency)}{e.amount}
                       </div>
-                      <div>
+                      <div style={{ flex: 1 }}>
                         <div style={{ fontWeight: 700, fontSize: 15 }}>{e.category}</div>
                         {e.note && <div style={{ color: `${currentTheme.text}aa`, fontSize: 13 }}>{e.note}</div>}
                       </div>
                     </div>
-                    <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+                    <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
                       <div style={{ color: `${currentTheme.text}aa`, fontSize: 13 }}>{e.date}</div>
                       <button 
                         style={{ 
@@ -584,14 +655,14 @@ export default function App() {
             </div>
 
             <div style={{ ...styles.card }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
+              <div style={{ display: "flex", flexDirection: isMobile ? "column" : "row", justifyContent: "space-between", alignItems: isMobile ? "flex-start" : "center", gap: 8, marginBottom: 16 }}>
                 <div style={{ fontWeight: 700, fontSize: 18 }}>Spending Analysis</div>
                 <div style={{ color: `${currentTheme.text}aa` }}>
                   Budget: {curLabel(settings.currency)}{settings.income.toLocaleString()}
                 </div>
               </div>
               <div style={{ marginTop: 10, width: "100%" }}>
-                <ChartSVG totals={spentByCategory} labels={trackedCategories} theme={currentTheme} />
+                <ChartSVG totals={spentByCategory} labels={trackedCategories} theme={currentTheme} isMobile={isMobile} />
                 <div style={{ 
                   marginTop: 20, 
                   padding: 16, 
@@ -603,7 +674,7 @@ export default function App() {
                   <div style={{ fontSize: 13, color: `${currentTheme.text}aa` }}>Remaining Balance</div>
                   <div style={{ 
                     fontWeight: 800, 
-                    fontSize: 24, 
+                    fontSize: "clamp(18px, 4vw, 24px)", 
                     color: remaining >= 0 ? currentTheme.accent3 : currentTheme.accent2,
                     marginTop: 4
                   }}>
@@ -619,7 +690,7 @@ export default function App() {
         )}
 
         {/* footer */}
-        <div style={{ textAlign: "center", color: `${currentTheme.text}66`, fontSize: 13, padding: "20px 0" }}>
+        <div style={{ textAlign: "center", color: `${currentTheme.text}66`, fontSize: 12, padding: "20px 0" }}>
           Built with ❤️ for responsible consumption • SDG 12 • All data saved locally in your browser
         </div>
       </div>
@@ -628,9 +699,9 @@ export default function App() {
       {showModal && (
         <div style={styles.modalBg}>
           <div style={styles.modalCard}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
-              <div>
-                <div style={{ fontSize: 24, fontWeight: 800, marginBottom: 4 }}>Create Your Budget Profile</div>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20, gap: 12 }}>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontSize: "clamp(18px, 4vw, 24px)", fontWeight: 800, marginBottom: 4 }}>Create Your Budget Profile</div>
                 <div style={{ color: `${currentTheme.text}aa`, fontSize: 14 }}>Answer 6 questions to generate your personalized budget</div>
               </div>
               <button 
@@ -638,6 +709,7 @@ export default function App() {
                   ...styles.ghost, 
                   padding: "8px 12px",
                   border: `1px solid ${currentTheme.border}`,
+                  flexShrink: 0,
                 }} 
                 onClick={() => { setShowModal(false); }}
               >
@@ -645,14 +717,14 @@ export default function App() {
               </button>
             </div>
 
-            <form onSubmit={handleQuizSubmit} style={{ display: "flex", flexDirection: "column", gap: 24 }}>
+            <form onSubmit={handleQuizSubmit} style={{ display: "flex", flexDirection: "column", gap: 20 }}>
               {/* Q1 Currency */}
               <div>
                 <div style={{ fontWeight: 700, marginBottom: 8 }}>1) Choose your currency</div>
                 <select 
                   value={currency} 
                   onChange={(e) => setCurrency(e.target.value)} 
-                  style={{ ...styles.input, width: "100%", marginTop: 6 }}
+                  style={{ ...styles.input, width: "100%" }}
                 >
                   <option value="NGN">₦ — NGN (Naira)</option>
                   <option value="USD">$ — USD (Dollar)</option>
@@ -666,7 +738,7 @@ export default function App() {
               {/* Q2 Duration */}
               <div>
                 <div style={{ fontWeight: 700, marginBottom: 12 }}>2) Budget duration</div>
-                <div style={{ display: "flex", gap: 12, marginTop: 6 }}>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
                   {["Weekly", "Monthly", "Yearly"].map((d) => (
                     <button 
                       key={d} 
@@ -674,8 +746,9 @@ export default function App() {
                       onClick={() => setDuration(d)} 
                       style={{ 
                         ...(duration === d ? styles.btn : styles.ghost),
-                        flex: 1,
-                        padding: "12px 16px",
+                        flex: "1 1 100px",
+                        padding: "12px 8px",
+                        fontSize: 14,
                       }}
                     >
                       {d}
@@ -687,15 +760,16 @@ export default function App() {
               {/* Q3 Income */}
               <div>
                 <div style={{ fontWeight: 700, marginBottom: 8 }}>3) What's your total income for this period?</div>
-                <div style={{ marginTop: 6, display: "flex", gap: 8, alignItems: "center" }}>
+                <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                   <div style={{ 
                     background: currentTheme.accent, 
                     color: "#000",
                     padding: "12px 16px",
                     borderRadius: 12,
                     fontWeight: 700,
-                    minWidth: 60,
-                    textAlign: "center"
+                    minWidth: "60px",
+                    textAlign: "center",
+                    flexShrink: 0,
                   }}>
                     {currencies[currency].label}
                   </div>
@@ -703,7 +777,7 @@ export default function App() {
                     value={income} 
                     onChange={(e) => setIncome(e.target.value)} 
                     placeholder="e.g., 50000" 
-                    style={{ ...styles.input, flex: 1 }} 
+                    style={{ ...styles.input, flex: 1, minWidth: "150px" }} 
                     type="number" 
                   />
                 </div>
@@ -731,7 +805,7 @@ export default function App() {
               {/* Q5 Lifestyle */}
               <div>
                 <div style={{ fontWeight: 700, marginBottom: 12 }}>5) Which describes your lifestyle?</div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 6 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8 }}>
                   {["At home (low spend)", "I eat out often", "I commute a lot", "Balanced lifestyle"].map((opt) => (
                     <button 
                       key={opt} 
@@ -748,7 +822,7 @@ export default function App() {
               {/* Q6 Extra behavior */}
               <div>
                 <div style={{ fontWeight: 700, marginBottom: 12 }}>6) When you have extra money, you usually:</div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 6 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 8 }}>
                   {["Save it", "Spend it", "Invest / Start business", "Share / Donate"].map((opt) => (
                     <button 
                       key={opt} 
@@ -762,7 +836,7 @@ export default function App() {
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: 12, justifyContent: "flex-end", marginTop: 16 }}>
+              <div style={{ display: "flex", gap: 12, justifyContent: "flex-end", marginTop: 16, flexWrap: "wrap" }}>
                 <button type="button" onClick={() => { setShowModal(false); }} style={styles.ghost}>
                   Cancel
                 </button>
@@ -779,16 +853,16 @@ export default function App() {
 }
 
 /* Enhanced SVG chart component */
-function ChartSVG({ totals = [], labels = [], theme }) {
+function ChartSVG({ totals = [], labels = [], theme, isMobile }) {
   const max = Math.max(...totals, 1);
-  const w = 520;
-  const h = 180;
-  const padding = 30;
-  const barW = (w - padding * 2) / labels.length - 12;
+  const w = isMobile ? 350 : 520;
+  const h = isMobile ? 150 : 180;
+  const padding = isMobile ? 20 : 30;
+  const barW = (w - padding * 2) / labels.length - (isMobile ? 8 : 12);
   const colors = [theme.accent, theme.accent2, theme.accent3, "#f59e0b", "#10b981", "#8b5cf6"];
   
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: 180 }}>
+    <svg viewBox={`0 0 ${w} ${h}`} style={{ width: "100%", height: isMobile ? 150 : 180 }}>
       <rect x="0" y="0" width={w} height={h} fill="transparent" />
       
       {/* Grid lines */}
@@ -809,7 +883,7 @@ function ChartSVG({ totals = [], labels = [], theme }) {
       {labels.map((lab, i) => {
         const v = totals[i] || 0;
         const barH = (v / max) * (h - padding * 2);
-        const x = padding + i * (barW + 12);
+        const x = padding + i * (barW + (isMobile ? 8 : 12));
         const y = h - padding - barH;
         return (
           <g key={i}>
@@ -824,8 +898,8 @@ function ChartSVG({ totals = [], labels = [], theme }) {
             />
             <text 
               x={x + barW / 2} 
-              y={h - 10} 
-              fontSize="11" 
+              y={h - 6} 
+              fontSize={isMobile ? 9 : 11} 
               fill={`${theme.text}aa`} 
               textAnchor="middle"
               fontWeight="500"
@@ -835,8 +909,8 @@ function ChartSVG({ totals = [], labels = [], theme }) {
             {v > 0 && (
               <text 
                 x={x + barW / 2} 
-                y={y - 8} 
-                fontSize="11" 
+                y={y - 6} 
+                fontSize={isMobile ? 9 : 11} 
                 fill={theme.text} 
                 textAnchor="middle"
                 fontWeight="700"
